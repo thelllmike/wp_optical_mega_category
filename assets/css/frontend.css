@@ -1,0 +1,466 @@
+/* ================================================================
+   Optical Category Mega Banner – Frontend (Lenskart Style)
+   ================================================================ */
+
+.ocmb-wrapper {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    /* JS sets width & margin-left for full-width breakout */
+    overflow-x: hidden;
+}
+
+.ocmb-wrapper *,
+.ocmb-wrapper *::before,
+.ocmb-wrapper *::after {
+    box-sizing: border-box;
+}
+
+.ocmb-container {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+}
+
+/* ================================================================
+   Top Categories Section
+   ================================================================ */
+.ocmb-top-categories {
+    padding: 32px 0 40px;
+    background: #fff;
+    position: relative;
+    z-index: 50;
+}
+
+.ocmb-section-heading {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a237e;
+    margin: 0 0 24px;
+    padding: 0;
+}
+
+/* ── Category Grid ───────────────────────────────────────────── */
+.ocmb-cat-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* ── Category Card ───────────────────────────────────────────── */
+.ocmb-cat-card {
+    flex: 1;
+    position: relative;
+    text-align: center;
+}
+
+.ocmb-cat-card-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+.ocmb-cat-card-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    max-width: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #f3f3f3;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ocmb-cat-card:hover .ocmb-cat-card-img {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.ocmb-cat-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.ocmb-cat-card-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8e8e8, #f5f5f5);
+}
+
+/* ── Badge ───────────────────────────────────────────────────── */
+.ocmb-cat-badge {
+    position: absolute;
+    bottom: 8px;
+    right: -8px;
+    background: #2979ff;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 8px rgba(41, 121, 255, 0.4);
+}
+
+/* ── Category Title ──────────────────────────────────────────── */
+.ocmb-cat-card-title {
+    display: block;
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    transition: color 0.2s;
+}
+
+.ocmb-cat-card:hover .ocmb-cat-card-title {
+    color: #1a237e;
+}
+
+/* ================================================================
+   Dropdown (Vertical List – Lenskart Style)
+   ================================================================ */
+.ocmb-dropdown {
+    position: absolute;
+    top: calc(100% - 20px);
+    left: 50%;
+    transform: translateX(-50%) translateY(8px);
+    min-width: 220px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    z-index: 200;
+    padding: 12px 0;
+    pointer-events: none;
+}
+
+/* Invisible bridge to keep hover alive */
+.ocmb-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
+}
+
+.ocmb-cat-card:hover > .ocmb-dropdown,
+.ocmb-cat-card.ocmb-touch-open > .ocmb-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+}
+
+.ocmb-dropdown-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ocmb-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.15s;
+}
+
+.ocmb-dropdown-item:hover {
+    background: #f5f7ff;
+}
+
+.ocmb-dropdown-img {
+    width: 52px;
+    height: 36px;
+    object-fit: contain;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.ocmb-dropdown-text {
+    white-space: nowrap;
+}
+
+/* ── View All link ───────────────────────────────────────────── */
+.ocmb-dropdown-viewall {
+    display: block;
+    padding: 10px 20px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a73e8;
+    text-decoration: none;
+    border-top: 1px solid #f0f0f0;
+    margin-top: 4px;
+    transition: color 0.15s;
+}
+
+.ocmb-dropdown-viewall:hover {
+    color: #1557b0;
+}
+
+/* ================================================================
+   Hero Banner (Full-Width with Diagonal Edge)
+   ================================================================ */
+.ocmb-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.ocmb-hero,
+.ocmb-hero h2.ocmb-hero-title,
+.ocmb-hero p.ocmb-hero-subtitle,
+.ocmb-hero .ocmb-hero-title,
+.ocmb-hero .ocmb-hero-subtitle {
+    color: inherit !important;
+}
+
+/* Diagonal white edge at top */
+.ocmb-hero-edge {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: #fff;
+    clip-path: polygon(0 0, 100% 0, 100% 0%, 0 100%);
+    z-index: 2;
+}
+
+/* Background image layer */
+.ocmb-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
+
+/* Inner layout */
+.ocmb-hero-inner {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 60px;
+    padding-bottom: 40px;
+    gap: 40px;
+}
+
+/* ── Text side ───────────────────────────────────────────────── */
+.ocmb-hero-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.ocmb-hero-title {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0 0 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ocmb-hero-subtitle {
+    font-size: 18px;
+    font-weight: 400;
+    margin: 0 0 28px;
+    opacity: 0.9;
+}
+
+.ocmb-hero-cta {
+    display: inline-block;
+    padding: 14px 40px;
+    background: #fff;
+    color: #1a237e;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 30px;
+    letter-spacing: 0.3px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ocmb-hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    color: #1a237e;
+}
+
+/* ── Image side ──────────────────────────────────────────────── */
+.ocmb-hero-image {
+    flex: 0 0 auto;
+    max-width: 50%;
+}
+
+.ocmb-hero-image img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ── No side image → center text ─────────────────────────────── */
+.ocmb-hero:not(.ocmb-hero--split) .ocmb-hero-inner {
+    justify-content: center;
+}
+
+.ocmb-hero:not(.ocmb-hero--split) .ocmb-hero-text {
+    text-align: center;
+    max-width: 600px;
+}
+
+/* ── Animation ───────────────────────────────────────────────── */
+.ocmb-hero-text {
+    animation: ocmbFadeInUp 0.6s ease-out;
+}
+
+@keyframes ocmbFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================================================================
+   Responsive
+   ================================================================ */
+@media (max-width: 1024px) {
+    .ocmb-cat-grid {
+        gap: 12px;
+    }
+
+    .ocmb-cat-card-img {
+        max-width: 160px;
+    }
+
+    .ocmb-hero-title {
+        font-size: 36px;
+    }
+
+    .ocmb-hero-image {
+        max-width: 40%;
+    }
+}
+
+@media (max-width: 768px) {
+    .ocmb-cat-grid {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        flex-wrap: nowrap;
+        padding-bottom: 8px;
+    }
+
+    .ocmb-cat-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .ocmb-cat-card {
+        flex: 0 0 130px;
+    }
+
+    .ocmb-cat-card-img {
+        max-width: 130px;
+        border-radius: 12px;
+    }
+
+    .ocmb-cat-card-title {
+        font-size: 12px;
+    }
+
+    .ocmb-cat-badge {
+        font-size: 9px;
+        padding: 3px 10px;
+    }
+
+    /* Dropdown full-width on mobile */
+    .ocmb-dropdown {
+        position: fixed;
+        left: 8px !important;
+        right: 8px;
+        transform: none !important;
+        min-width: auto;
+        width: calc(100% - 16px);
+        max-height: 50vh;
+        overflow-y: auto;
+    }
+
+    .ocmb-cat-card:hover > .ocmb-dropdown,
+    .ocmb-cat-card.ocmb-touch-open > .ocmb-dropdown {
+        transform: none !important;
+    }
+
+    /* Hero */
+    .ocmb-hero {
+        min-height: auto;
+    }
+
+    .ocmb-hero-edge {
+        height: 40px;
+    }
+
+    .ocmb-hero-inner {
+        flex-direction: column;
+        padding-top: 40px;
+        padding-bottom: 32px;
+        text-align: center;
+    }
+
+    .ocmb-hero--split .ocmb-hero-text {
+        text-align: center;
+    }
+
+    .ocmb-hero-title {
+        font-size: 28px;
+    }
+
+    .ocmb-hero-subtitle {
+        font-size: 14px;
+    }
+
+    .ocmb-hero-image {
+        max-width: 80%;
+    }
+
+    .ocmb-hero-cta {
+        padding: 12px 28px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ocmb-cat-card {
+        flex: 0 0 110px;
+    }
+
+    .ocmb-cat-card-img {
+        max-width: 110px;
+        border-radius: 10px;
+    }
+
+    .ocmb-hero-title {
+        font-size: 22px;
+    }
+}
